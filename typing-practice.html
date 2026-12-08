@@ -282,6 +282,7 @@ let voiceEnabled=true,speechVersion=0,speechTimer=null,currentUtterance=null,voi
 // A null choice deliberately preserves the system default when voices load late.
 const sessionVoices=new Map();
 function stableVoice(language,locale){
+if(language==='ko')return speechSynthesis.getVoices().find(v=>/^ko(?:[-_]|$)/i.test(v.lang)&&/(?:voice|음성)\s*2(?!\d)/i.test(v.name))||null;
 if(sessionVoices.has(language))return sessionVoices.get(language);
 const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(language));
 const voice4=language==='en'?voices.find(v=>/(?:voice|음성)\s*4(?!\d)/i.test(v.name)):null;

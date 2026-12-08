@@ -676,7 +676,7 @@ function chooseCardVoice(lang){
   const voices=window.speechSynthesis.getVoices();
   if(lang==='en-US') return voices.filter(v=>/^en[-_]US$/i.test(v.lang)).find(v=>/(?:voice|음성)\s*4(?!\d)/i.test(v.name))||null;
   const ko=voices.filter(v=>/^ko(?:[-_]|$)/i.test(v.lang));
-  return ko.find(v=>v.default)||ko.find(v=>v.localService)||ko[0]||null;
+  return ko.find(v=>/(?:voice|음성)\s*2(?!\d)/i.test(v.name))||null;
 }
 function cardSpeechRate(){
   try{const rate=Number(localStorage.getItem('unified-workbook-speech-rate-v1')); if(rate>=.5 && rate<=2) return rate;}catch(e){}
